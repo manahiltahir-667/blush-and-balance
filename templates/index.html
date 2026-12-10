@@ -1,0 +1,311 @@
+&#x20;\<!DOCTYPE html>
+
+\<html lang="en">
+\<head>
+&#x20;   \<meta charset="UTF-8">
+&#x20;   \<meta name="viewport" content="width=device-width, initial-scale=1.0">
+&#x20;   \<meta name="theme-color" content="#fdf5f3">
+
+```
+<title>Blush & Balance | Personal Expense Tracker</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<script src="{{ url_for('static', filename='script.js') }}" defer></script>
+```
+
+\</head>
+
+\<body>
+\<div class="dashboard-container">
+
+```
+<aside class="sidebar">
+    <div>
+        <div class="brand">
+            <div class="brand-icon">♡</div>
+            <div>
+                <h2>Blush & Balance</h2>
+                <span>your little money journal</span>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <p class="nav-label">MENU</p>
+            <a href="#overview" class="nav-link active"><span>⌂</span> Overview</a>
+            <a href="#add-expense" class="nav-link"><span>＋</span> Add Expense</a>
+            <a href="#history" class="nav-link"><span>♡</span> Transactions</a>
+            <a href="#categories" class="nav-link"><span>✿</span> Categories</a>
+            <a href="#budget-settings" class="nav-link"><span>✧</span> Set Budget</a>
+        </nav>
+    </div>
+
+    <div class="sidebar-bottom">
+        <div class="little-reminder">
+            <span class="reminder-icon">✧</span>
+            <h3>A gentle reminder</h3>
+            <p>Small steps, thoughtful spending, and a little saving go a long way.</p>
+        </div>
+        <p class="sidebar-footer">Made with ♡ for your future self</p>
+    </div>
+</aside>
+
+<main class="main-content" id="overview">
+
+    <header class="welcome-section">
+        <div>
+            <p class="eyebrow">YOUR PERSONAL FINANCE SPACE ✿</p>
+            <h1>A little more balance,<br><span>a little more peace.</span></h1>
+            <p class="welcome-subtitle">
+                Keep track of your spending, celebrate your progress,
+                and make every rupee count.
+            </p>
+        </div>
+        <div class="welcome-decoration">
+            <span>♡</span><span>✧</span><span>✿</span>
+        </div>
+    </header>
+
+    <section class="dashboard-toolbar">
+        <div>
+            <p class="section-caption">YOUR FINANCIAL OVERVIEW</p>
+            <h2>Monthly snapshot</h2>
+        </div>
+        <div class="filter-group">
+            <label for="month-filter">Month</label>
+            <input type="month" id="month-filter">
+        </div>
+    </section>
+
+    <section class="summary-grid">
+        <article class="summary-card expense-card">
+            <div class="card-top">
+                <span class="card-label">Total expenses</span>
+                <span class="card-icon">↗</span>
+            </div>
+            <h2 id="total-expenses">Rs. 0.00</h2>
+            <p class="card-description">Your spending this month</p>
+            <div class="card-decoration">♡</div>
+        </article>
+
+        <article class="summary-card budget-card">
+            <div class="card-top">
+                <span class="card-label">Monthly budget</span>
+                <span class="card-icon">✿</span>
+            </div>
+            <h2 id="monthly-budget">Rs. 0.00</h2>
+            <p class="card-description">Your spending limit</p>
+            <div class="card-decoration">✧</div>
+        </article>
+
+        <article class="summary-card remaining-card">
+            <div class="card-top">
+                <span class="card-label">Remaining balance</span>
+                <span class="card-icon">♡</span>
+            </div>
+            <h2 id="remaining-budget">Not set</h2>
+            <p class="card-description">A little breathing room</p>
+            <div class="card-decoration">❀</div>
+        </article>
+    </section>
+
+    <section class="budget-progress-section">
+        <div class="section-heading">
+            <div>
+                <p class="section-caption">A LITTLE CHECK-IN</p>
+                <h2>Your budget journey</h2>
+            </div>
+            <span class="progress-percentage" id="budget-percentage">0% used</span>
+        </div>
+        <div class="progress-track">
+            <div class="progress-fill" id="budget-progress-bar"></div>
+        </div>
+        <p class="progress-message" id="budget-message">
+            Every little saving makes a difference. ♡
+        </p>
+    </section>
+
+    <section class="dashboard-grid">
+
+        <section class="content-card expense-form-card" id="add-expense">
+            <div class="section-heading">
+                <div>
+                    <p class="section-caption">WRITE IT DOWN</p>
+                    <h2>Add an expense</h2>
+                </div>
+                <span class="heading-decoration">✿</span>
+            </div>
+
+            <p class="form-intro">A little note of where your money went.</p>
+
+            <form id="expense-form">
+                <input type="hidden" id="expense-id" name="id">
+
+                <div class="form-group">
+                    <label for="title">What did you spend on?</label>
+                    <input type="text" id="title" name="title"
+                           placeholder="e.g. Coffee, groceries..." required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="amount">Amount (Rs.)</label>
+                        <input type="number" id="amount" name="amount"
+                               placeholder="0.00" min="0.01" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="date">Date</label>
+                        <input type="date" id="date" name="date" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="category">Category</label>
+                    <select id="category" name="category" required>
+                        <option value="" disabled selected>Choose a category</option>
+                        <option value="Food">Food</option>
+                        <option value="Shopping">Shopping</option>
+                        <option value="Transport">Transport</option>
+                        <option value="Education">Education</option>
+                        <option value="Entertainment">Entertainment</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="note">Little note <span>(optional)</span></label>
+                    <textarea id="note" name="note" rows="3"
+                              placeholder="Anything you'd like to remember..."></textarea>
+                </div>
+
+                <button type="submit" id="submit-expense" class="primary-button">
+                    <span>＋</span> Save expense
+                </button>
+            </form>
+        </section>
+
+        <section class="content-card" id="budget-settings">
+            <div class="section-heading">
+                <div>
+                    <p class="section-caption">PLAN YOUR SPENDING</p>
+                    <h2>Monthly budget</h2>
+                </div>
+                <span class="heading-decoration">♡</span>
+            </div>
+
+            <p class="form-intro">
+                Set a spending limit for the selected month.
+            </p>
+
+            <form id="budget-form">
+                <div class="form-group">
+                    <label for="budget-month">Budget month</label>
+                    <input type="month" id="budget-month" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="budget-amount">Budget amount (Rs.)</label>
+                    <input type="number" id="budget-amount"
+                           min="0.01" step="0.01"
+                           placeholder="e.g. 15000" required>
+                </div>
+
+                <button type="submit" class="primary-button">
+                    <span>♡</span> Save budget
+                </button>
+            </form>
+        </section>
+
+        <section class="content-card category-card" id="categories">
+            <div class="section-heading">
+                <div>
+                    <p class="section-caption">WHERE IT GOES</p>
+                    <h2>Spending breakdown</h2>
+                </div>
+                <span class="heading-decoration">♡</span>
+            </div>
+
+            <p class="form-intro">A little look at your spending habits.</p>
+
+            <div class="category-filter">
+                <label for="category-month-filter">View month</label>
+                <input type="month" id="category-month-filter">
+            </div>
+
+            <div id="category-breakdown" class="category-breakdown">
+                <div class="empty-state">
+                    <span>✿</span>
+                    <p>Your spending story will appear here.</p>
+                    <small>Add your first expense to get started.</small>
+                </div>
+            </div>
+        </section>
+
+    </section>
+
+    <section class="content-card history-section" id="history">
+        <div class="history-header">
+            <div>
+                <p class="section-caption">YOUR MONEY DIARY</p>
+                <h2>Recent transactions</h2>
+                <p class="form-intro">All your little purchases, in one place.</p>
+            </div>
+
+            <div class="history-filters">
+                <div class="filter-group">
+                    <label for="history-month-filter">Month</label>
+                    <input type="month" id="history-month-filter">
+                </div>
+
+                <div class="filter-group">
+                    <label for="history-category-filter">Category</label>
+                    <select id="history-category-filter">
+                        <option value="">All categories</option>
+                        <option value="Food">Food</option>
+                        <option value="Shopping">Shopping</option>
+                        <option value="Transport">Transport</option>
+                        <option value="Education">Education</option>
+                        <option value="Entertainment">Entertainment</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="table-container">
+            <table id="expense-table">
+                <thead>
+                    <tr>
+                        <th>Expense</th>
+                        <th>Category</th>
+                        <th>Date</th>
+                        <th>Amount</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="expense-list">
+                    <tr id="empty-expenses-row">
+                        <td colspan="5" class="empty-table-message">
+                            <span>♡</span>
+                            <p>No expenses just yet.</p>
+                            <small>Your money diary starts with your first entry.</small>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="history-footer">
+            <span id="expense-count">0 transactions</span>
+            <span>Little by little, it all adds up. ✿</span>
+        </div>
+    </section>
+
+    <footer class="dashboard-footer">
+        <p>Made with ♡ and a little financial discipline.</p>
+        <span>Blush & Balance · Your money, your story.</span>
+    </footer>
+
+</main>
+```
+
+\</div> \</body> \</html>
