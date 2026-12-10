@@ -71,4 +71,8 @@ PersonalExpenseTracker/
 
 Blush & Balance is a personal project built to practice Python, Flask, database management, frontend development, and Git version control.
 
+## Screenshots
+
+![Blush & Balance Dashboard](screenshots/dashboard.png)
+
 **Created by Manahil Tahir**
